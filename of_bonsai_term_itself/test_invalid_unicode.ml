@@ -24,7 +24,7 @@ let%expect_test "NOTE we do not crash on all characters" =
       let code = Char.to_int c in
       let string = String.of_char_list [ c ] in
       let force_view view =
-        (* setting the background and foreground colors will fully evaluate the view.t, 
+        (* setting the background and foreground colors will fully evaluate the view.t,
            triggering an exception if the string is invalid utf8 *)
         let black = Attr.Color.rgb ~r:0 ~g:0 ~b:0 in
         View.with_colors ~fg:black ~bg:black view

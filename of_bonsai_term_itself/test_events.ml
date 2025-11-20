@@ -15,10 +15,10 @@ let render_event : Event.t -> View.t =
   fun event ->
   match event with
   | Key_press { key; mods } ->
-    (* TODO: It also seems like the underlying notty library is not detecting
-       _all_ of the keybindings I would expect it to. (e.g. it does not
-       detect Ctrl+Shift+Z as an example... ). It could also be my custom
-       setup being weird or even my keyboard doing weird things... *)
+    (* TODO: It also seems like the underlying notty library is not detecting _all_ of the
+       keybindings I would expect it to. (e.g. it does not detect Ctrl+Shift+Z as an
+       example... ). It could also be my custom setup being weird or even my keyboard
+       doing weird things... *)
     let meta =
       render_mod
         mods

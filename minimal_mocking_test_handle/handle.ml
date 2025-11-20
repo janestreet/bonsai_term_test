@@ -154,8 +154,8 @@ module Box = struct
   ;;
 
   let surround { Dimensions.width; height = _ } string =
-    (* TODO: Hmm, I probably shouldn't ignore the height. It's for a test, so
-       just keep it in mind if tests get funky... *)
+    (* TODO: Hmm, I probably shouldn't ignore the height. It's for a test, so just keep it
+       in mind if tests get funky... *)
     String.concat_lines
       [ String.concat [ "┌"; hline width; "┐" ]
       ; String.concat

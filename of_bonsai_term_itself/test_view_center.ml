@@ -3,7 +3,7 @@ open Bonsai_term
 
 (* NOTE this test suite is an examplte test suite that demonstrates an off-by-one bug in
    [View.center ~within content] where the output width of [View.center] could be less
-   than  within.width if the parity of [View.width content - within.width] is odd. *)
+   than within.width if the parity of [View.width content - within.width] is odd. *)
 
 let dimensions width height = { Dimensions.width; height }
 let box width height = View.transparent_rectangle ~width ~height

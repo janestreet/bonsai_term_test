@@ -1,7 +1,7 @@
 open! Core
 
 (* What is this library for? We already have [bonsai_term_test] why would I need this
-   "bonsai_term_integration_test" library? 
+   "bonsai_term_integration_test" library?
 
    For context:
 
@@ -15,7 +15,8 @@ open! Core
 
    1. Compute the up-to-date [ View.t ] of the bonsai app.
    2. Draw it to stdout.
-   3. Wait for the next event(s) (keyboard/mouse input to stdin, timer, window resize, stdin closing)
+   3. Wait for the next event(s) (keyboard/mouse input to stdin, timer, window resize,
+      stdin closing)
    4. Apply the [ ~handler:(Event.t -> unit Effect.t) ] function to the received event(s).
 
    This "bonsai term loop" is untested by bonsai_term_test, but is testable by
