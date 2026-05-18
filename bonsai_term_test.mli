@@ -50,6 +50,8 @@ val last_dimensions
   :  (('a, 'incoming) Result_spec.t, 'incoming Result_spec.incoming) Handle.t
   -> Dimensions.t
 
+val print_view : View.t -> unit
+
 module For_minimal_mocking_test_suite : sig
   val cap_to_notty_cap : Capability.t -> Notty.Cap.t
   val prettify_ansi : string -> string

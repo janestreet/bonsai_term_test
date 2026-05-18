@@ -8,9 +8,11 @@ let%expect_test "set_mouse_reporting effect can be created and used in handler (
     Bonsai_term_test.create_handle (fun ~dimensions:_ (local_ graph) ->
       let view = Bonsai.return (View.text "hello") in
       let handler =
-        let%arr set_mouse_reporting = Effect.set_mouse_reporting graph in
+        let%arr set_mouse_reporting = Mouse_reporting.set_mouse_reporting graph in
         fun (_event : Event.t) ->
-          let%bind.Effect () = set_mouse_reporting true in
+          let%bind.Effect () =
+            set_mouse_reporting Mouse_reporting.All_mouse_events_except_hover
+          in
           Effect.Ignore
       in
       ~view, ~handler)
@@ -20,5 +22,5 @@ let%expect_test "set_mouse_reporting effect can be created and used in handler (
   (* Send an event to trigger the handler which uses [set_mouse_reporting]. *)
   Bonsai_term_test.send_event handle (Key_press { key = ASCII 'a'; mods = [] });
   Handle.recompute_view handle;
-  [%expect {| ([set_mouse_reporting] (enabled true)) |}]
+  [%expect {| ([set_mouse_reporting] (enabled All_mouse_events_except_hover)) |}]
 ;;

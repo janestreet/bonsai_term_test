@@ -29,7 +29,7 @@ depends: [
   "notty-community"          {= "0.2.4+ox"}
   "re"                       {= "1.14.0+ox"}
 ]
-available: arch != "arm32" & arch != "x86_32"
+available: arch != "x86_32"
 synopsis: "A library for building dynamic terminal apps, using bonsai"
 description: "
 Bonsai_term is a library for building reusable TUI componetns and apps inside an

@@ -136,7 +136,7 @@ let create_handle_generic
            (fun (local_ graph) ->
              Title.For_mock_tests.register
                (fun (local_ graph) ->
-                 Bonsai_term.Mouse_reporting.For_mock_tests.register
+                 Bonsai_term.Private.For_testing.register_mouse_reporting_for_mock_tests
                    (fun (local_ graph) ->
                      Expert.Write_to_tty.For_mock_tests.register
                        (fun (local_ graph) -> app ~dimensions graph)
@@ -208,6 +208,17 @@ let last_view handle =
 let last_dimensions handle =
   let last_result = Handle.last_result handle in
   last_result.Result_spec.dimensions
+;;
+
+let print_view view =
+  let buffer = Buffer.create 100 in
+  Notty.Render.to_buffer
+    buffer
+    Notty.Cap.dumb
+    (0, 0)
+    (View.width view, View.height view)
+    (View.Private.notty_image view);
+  print_endline (Buffer.contents buffer)
 ;;
 
 module For_minimal_mocking_test_suite = struct
